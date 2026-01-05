@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Background -->
+  <rect width="64" height="64" fill="#1a1a2e" rx="8"/>
+  <!-- Orbit circle -->
+  <circle cx="32" cy="40" r="16" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+  <!-- Red orb -->
+  <circle cx="32" cy="24" r="8" fill="#ff6b6b"/>
+  <!-- Cyan orb -->
+  <circle cx="32" cy="56" r="8" fill="#4ecdc4"/>
+  <!-- Obstacle -->
+  <rect x="0" y="8" width="20" height="8" fill="#e8e8e8"/>
+  <rect x="44" y="8" width="20" height="8" fill="#e8e8e8"/>
+</svg>
