@@ -25,7 +25,7 @@ export function createSplatter(x: number, y: number, color: string): Particle[] 
 // Create splatter mark on obstacle
 export function createSplatterMark(
   x: number,
-  y: number,
+  _y: number,
   color: string,
   obstacleY: number,
   obstacleHeight: number

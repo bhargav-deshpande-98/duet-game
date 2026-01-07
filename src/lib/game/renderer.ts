@@ -81,7 +81,7 @@ export function drawOrbs(
 export function drawObstacle(
   ctx: CanvasRenderingContext2D,
   obstacle: Obstacle,
-  config: GameConfig,
+  _config: GameConfig,
   splatterMarks: SplatterMark[]
 ) {
   // Draw blocks
