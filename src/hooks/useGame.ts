@@ -15,6 +15,15 @@ import {
   COLORS,
 } from '@/lib/game'
 
+// Flutter Bridge type definition
+declare global {
+  interface Window {
+    FlutterBridge?: {
+      postMessage: (message: string) => void
+    }
+  }
+}
+
 const STORAGE_KEY = 'duet-highscore'
 
 function loadHighScore(): number {
@@ -196,9 +205,18 @@ export function useGame(canvasRef: React.RefObject<HTMLCanvasElement | null>) {
           game.particles = [...game.particles, ...createSplatter(orb1X, orb1Y, COLORS.orb1)]
           game.splatterMarks.push(createSplatterMark(orb1X, orb1Y, COLORS.orb1, obs.y, obs.height))
           playDeathSound()
+
+          // Notify Flutter app about game end
+          if (window.FlutterBridge) {
+            window.FlutterBridge.postMessage(JSON.stringify({
+              event: 'gameEnd',
+              score: game.score,
+              highScore: game.highScore
+            }))
+          }
           break
         }
-        
+
         // Check orb 2
         const collision2 = checkCollision(orb2X, orb2Y, config.orbRadius, obs)
         if (collision2.hit) {
@@ -207,6 +225,15 @@ export function useGame(canvasRef: React.RefObject<HTMLCanvasElement | null>) {
           game.particles = [...game.particles, ...createSplatter(orb2X, orb2Y, COLORS.orb2)]
           game.splatterMarks.push(createSplatterMark(orb2X, orb2Y, COLORS.orb2, obs.y, obs.height))
           playDeathSound()
+
+          // Notify Flutter app about game end
+          if (window.FlutterBridge) {
+            window.FlutterBridge.postMessage(JSON.stringify({
+              event: 'gameEnd',
+              score: game.score,
+              highScore: game.highScore
+            }))
+          }
           break
         }
       }
